@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faqat Ikkimiz Uchun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4EC; --ink:#2B1B22; --wine:#3B0F1D; --wine-2:#5A1B2E;
+    --rose:#C77B86; --rose-soft:#E8C4C9; --gold:#B9975B; --gold-soft:#E6D5AE; --star:#F6E9C9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, var(--wine) 0%, var(--wine-2) 100%);
+    font-family:'Cormorant Garamond', serif; color:var(--cream);
+    padding:24px; position:relative; overflow:hidden;
+  }
+  body::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(1px 1px at 10% 20%, var(--star), transparent),
+      radial-gradient(1px 1px at 80% 15%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 40% 60%, var(--star), transparent),
+      radial-gradient(1px 1px at 65% 80%, var(--star), transparent),
+      radial-gradient(1px 1px at 25% 85%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 90% 55%, var(--star), transparent),
+      radial-gradient(1px 1px at 55% 30%, var(--star), transparent);
+    opacity:.5; animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.3;}to{opacity:.65;}}
+  .card{
+    position:relative; z-index:1; max-width:420px; width:100%;
+    background:rgba(0,0,0,.18); border:1px solid rgba(246,233,201,.25);
+    border-radius:4px; padding:38px 30px; backdrop-filter:blur(6px);
+    animation:fadeUp .6s ease;
+  }
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px);}to{opacity:1; transform:none;}}
+  .eyebrow{font-family:'Inter',sans-serif; letter-spacing:.2em; text-transform:uppercase; font-size:11px; color:var(--gold-soft); text-align:center; margin-bottom:14px;}
+  h1{font-family:'Playfair Display', serif; text-align:center; font-size:30px; margin:0 0 14px;}
+  #welcomeText{
+    font-style:italic; font-size:17px; line-height:1.6; text-align:center; color:var(--rose-soft);
+    margin-bottom:26px; min-height:90px;
+  }
+  label{display:block; font-family:'Inter',sans-serif; font-size:12px; letter-spacing:.05em; color:var(--gold-soft); margin:14px 0 6px;}
+  input{
+    width:100%; padding:11px 12px; border:1px solid rgba(246,233,201,.3); border-radius:2px;
+    background:rgba(255,255,255,.06); color:var(--cream); font-family:'Inter',sans-serif; font-size:14px; outline:none;
+  }
+  input:focus{border-color:var(--gold-soft);}
+  .btn{
+    width:100%; margin-top:22px; font-family:'Inter',sans-serif; font-size:14px; font-weight:600;
+    letter-spacing:.03em; background:var(--gold); color:var(--wine); border:none; padding:13px; cursor:pointer;
+    border-radius:2px; transition:.2s;
+  }
+  .btn:hover{background:var(--gold-soft);}
+  .btn:disabled{opacity:.5; cursor:not-allowed;}
+  .err{color:var(--rose-soft); font-family:'Inter',sans-serif; font-size:12.5px; text-align:center; margin-top:12px; min-height:16px;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="eyebrow">Faqat Ikkimiz Uchun</div>
+    <h1>Xush kelibsiz</h1>
+    <div id="welcomeText"></div>
+
+    <form id="loginForm">
+      <label for="username">Foydalanuvchi nomi</label>
+      <input type="text" id="username" autocomplete="username" required>
+      <label for="password">Parol</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+      <button type="submit" class="btn" id="loginBtn">Kirish</button>
+      <div class="err" id="errMsg"></div>
+    </form>
+  </div>
+
+<script>
+const WELCOME_MESSAGES = [
+  "Bu joy faqat ikkimiz uchun yaratilgan — har bir so'z, har bir xotira, faqat senga va menga tegishli. Kirishdan oldin bir zum to'xta va his qil: bu yerda vaqt biz uchun to'xtaydi.",
+  "Har safar bu eshikni ochganingda, bil — u yerda seni sog'ingan yurak kutmoqda. Xush kelibsing, sevgilim.",
+  "Bu — bizning kichik olamimiz. Bu yerda faqat sen va men bor, boshqa hech kim emas. Kir, seni kutgan xotiralar va so'zlar bor.",
+  "Har bir kirishing — men uchun kichik bir bayram. Xush kelibsan, eng azizim.",
+  "Bu sahifa ortida sevgi bilan yozilgan satrlar, saqlangan xotiralar va faqat senga atalgan so'zlar bor. Kir va his qil.",
+  "Uzoqda bo'lsak ham, bu yerda doim yaqinmiz. Xush kelibsiz — bizning kichik dunyomizga."
+];
+document.getElementById('welcomeText').textContent =
+  WELCOME_MESSAGES[Math.floor(Math.random() * WELCOME_MESSAGES.length)];
+
+const form = document.getElementById('loginForm');
+const errMsg = document.getElementById('errMsg');
+const btn = document.getElementById('loginBtn');
+
+// Allaqachon tizimga kirgan bo'lsa, to'g'ridan-to'g'ri ilovaga o'tkazamiz
+if (localStorage.getItem('mh_token')) {
+  window.location.href = '/app.html';
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errMsg.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'Tekshirilmoqda...';
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      errMsg.textContent = data.error || 'Xatolik yuz berdi';
+      btn.disabled = false;
+      btn.textContent = 'Kirish';
+      return;
+    }
+    localStorage.setItem('mh_token', data.token);
+    localStorage.setItem('mh_username', data.username);
+    localStorage.setItem('mh_displayName', data.displayName);
+    window.location.href = '/app.html';
+  } catch (err) {
+    errMsg.textContent = 'Serverga ulanib bo\'lmadi';
+    btn.disabled = false;
+    btn.textContent = 'Kirish';
+  }
+});
+</script>
+</body>
+</html>

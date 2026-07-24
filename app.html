@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mashhura & Islombek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4EC; --cream-2:#F4E9DC; --ink:#2B1B22; --wine:#3B0F1D; --wine-2:#5A1B2E;
+    --rose:#C77B86; --rose-soft:#E8C4C9; --gold:#B9975B; --gold-soft:#E6D5AE; --star:#F6E9C9;
+    --header-bg-image: none; /* kelajakda shu joyga rasm url() qo'yiladi */
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--cream); color:var(--ink); font-family:'Cormorant Garamond', serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display{font-family:'Playfair Display', serif; margin:0;}
+  .utility, button, input, textarea{font-family:'Inter', sans-serif;}
+  a{color:inherit;}
+
+  /* ---------- HERO (kelajakda fon rasmi shu yerga qo'yiladi, matn ustida qoladi) ---------- */
+  .hero{
+    position:relative; background:linear-gradient(180deg, var(--wine) 0%, var(--wine-2) 100%);
+    background-image: var(--header-bg-image); background-size:cover; background-position:center;
+    color:var(--cream); padding:64px 24px 48px; overflow:hidden; text-align:center;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(59,15,29,.55), rgba(90,27,46,.75));
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:0;
+    background-image:radial-gradient(1px 1px at 10% 20%, var(--star), transparent),
+      radial-gradient(1px 1px at 80% 15%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 40% 60%, var(--star), transparent),
+      radial-gradient(1px 1px at 65% 80%, var(--star), transparent),
+      radial-gradient(1px 1px at 25% 85%, var(--star), transparent),
+      radial-gradient(1.5px 1.5px at 90% 55%, var(--star), transparent),
+      radial-gradient(1px 1px at 55% 30%, var(--star), transparent);
+    opacity:0.55; animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:.35;} to{opacity:.7;} }
+  .hero-inner{position:relative; z-index:2; max-width:640px; margin:0 auto;}
+  .eyebrow{font-family:'Inter', sans-serif; letter-spacing:.2em; text-transform:uppercase; font-size:12px; color:var(--gold-soft); margin-bottom:18px;}
+  .hero h1{font-size:clamp(36px, 8vw, 58px); font-weight:700; line-height:1.05; letter-spacing:.01em;}
+  .hero .amp{display:block; font-style:italic; font-weight:500; font-size:0.42em; color:var(--rose-soft); margin:6px 0;}
+  .hero p.tagline{font-size:20px; color:var(--cream-2); margin-top:14px; font-style:italic;}
+  .counter{margin-top:32px; display:inline-flex; gap:28px; padding:18px 28px; border:1px solid rgba(246,233,201,.25); border-radius:2px; background:rgba(0,0,0,.12);}
+  .counter .num{font-size:34px; font-weight:600; color:var(--gold-soft); font-family:'Playfair Display',serif;}
+  .counter .lbl{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--cream-2); font-family:'Inter',sans-serif;}
+  .top-bar{position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; font-family:'Inter',sans-serif; font-size:12px; color:rgba(251,244,236,.75); max-width:640px; margin:0 auto 10px;}
+  .top-bar button{background:transparent; border:1px solid rgba(246,233,201,.4); color:var(--cream); padding:5px 12px; border-radius:20px; cursor:pointer; font-size:11px;}
+
+  nav{position:sticky; top:0; z-index:10; background:rgba(251,244,236,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--gold-soft); display:flex; justify-content:center; flex-wrap:wrap; gap:4px; padding:10px 12px;}
+  nav button{border:none; background:transparent; cursor:pointer; padding:9px 16px; font-size:13px; letter-spacing:.03em; color:var(--wine-2); border-radius:20px; transition:.2s; font-weight:500;}
+  nav button:hover{background:var(--cream-2);}
+  nav button.active{background:var(--wine); color:var(--cream);}
+
+  main{max-width:760px; margin:0 auto; padding:48px 20px 100px;}
+  .panel{display:none; animation:fade .4s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  .section-title{text-align:center; margin-bottom:8px;}
+  .section-title h2{font-size:30px; color:var(--wine);}
+  .section-sub{text-align:center; color:#7a5c63; font-style:italic; margin-bottom:36px; font-size:17px;}
+
+  /* ---------- LETTERS (Telegram-style) ---------- */
+  .envelope{border:1px solid var(--gold-soft); background:#fff; padding:20px 22px; margin-bottom:16px; position:relative; box-shadow:0 2px 10px rgba(59,15,29,.05);}
+  .envelope.from-me{border-left:4px solid var(--wine);}
+  .envelope.from-them{border-left:4px solid var(--rose);}
+  .envelope .route{font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:var(--wine); margin-bottom:4px; display:flex; align-items:center; gap:6px;}
+  .envelope .route .arrow{color:var(--gold); font-weight:400;}
+  .envelope .meta{font-family:'Inter',sans-serif; font-size:11px; color:#a98a90; letter-spacing:.03em; margin-bottom:10px; display:flex; gap:8px; align-items:center;}
+  .read-badge{font-size:10px; padding:2px 8px; border-radius:10px; font-family:'Inter',sans-serif;}
+  .read-badge.read{background:#e6f2e9; color:#3a7a4c;}
+  .read-badge.unread{background:var(--rose-soft); color:var(--wine);}
+  .envelope p{font-size:19px; line-height:1.6; margin:0; white-space:pre-wrap;}
+  .composer{background:#fff; border:1px solid var(--gold-soft); padding:22px; margin-top:30px;}
+  .composer textarea{width:100%; min-height:110px; border:none; resize:vertical; font-family:'Cormorant Garamond',serif; font-size:18px; outline:none; background:transparent;}
+  .composer .row{display:flex; justify-content:flex-end; margin-top:10px;}
+  .btn{font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:.02em; background:var(--wine); color:var(--cream); border:none; padding:11px 22px; cursor:pointer; border-radius:2px; transition:.2s;}
+  .btn:hover{background:var(--wine-2);}
+  .btn.ghost{background:transparent; color:var(--wine); border:1px solid var(--wine);}
+  .btn:disabled{opacity:.4; cursor:not-allowed;}
+  .empty{text-align:center; color:#a98a90; font-style:italic; padding:30px 0;}
+
+  /* ---------- MEMORIES ---------- */
+  .sky{background:var(--wine); border-radius:2px; padding:36px 20px 10px; margin-bottom:26px;}
+  .thread{position:relative; padding-left:26px; border-left:1px dashed rgba(246,233,201,.35);}
+  .memory{position:relative; padding:0 0 34px 18px;}
+  .memory::before{content:"✦"; position:absolute; left:-31px; top:-2px; color:var(--gold-soft); font-size:15px;}
+  .memory .m-date{font-family:'Inter',sans-serif; font-size:11px; color:var(--gold-soft); letter-spacing:.06em; margin-bottom:4px;}
+  .memory .m-title{color:var(--cream); font-size:21px; font-family:'Playfair Display',serif; margin-bottom:4px;}
+  .memory .m-desc{color:rgba(251,244,236,.8); font-size:16px; line-height:1.5;}
+  .memory .m-file{margin-top:10px;}
+  .memory .m-file img{max-width:100%; border-radius:2px; display:block;}
+  .memory .m-file a{display:inline-flex; align-items:center; gap:6px; font-family:'Inter',sans-serif; font-size:13px; color:var(--gold-soft); text-decoration:underline;}
+  .add-memory{background:#fff; border:1px solid var(--gold-soft); padding:22px; display:grid; gap:10px;}
+  .add-memory input, .add-memory textarea{border:1px solid var(--gold-soft); padding:9px 10px; font-family:'Inter',sans-serif; font-size:13px; outline:none;}
+  .add-memory textarea{font-family:'Cormorant Garamond',serif; font-size:16px; min-height:70px;}
+  .add-memory .hint{font-size:11px; color:#a98a90;}
+
+  /* ---------- SURPRISE ---------- */
+  .surprise-card{background:linear-gradient(180deg,#fff,var(--cream-2)); border:1px solid var(--gold-soft); padding:50px 30px; text-align:center; min-height:180px; display:flex; align-items:center; justify-content:center;}
+  .surprise-card p{font-size:24px; line-height:1.5; font-style:italic; color:var(--wine);}
+  .surprise-actions{display:flex; justify-content:center; margin-top:22px;}
+  .surprise-left{text-align:center; font-family:'Inter',sans-serif; font-size:11px; color:#a98a90; margin-top:8px;}
+
+  /* ---------- GAME ---------- */
+  .game-box{background:#fff; border:1px solid var(--gold-soft); padding:30px;}
+  .game-q{font-size:22px; margin-bottom:20px; color:var(--wine); font-family:'Playfair Display',serif;}
+  .game-opt{display:block; width:100%; text-align:left; margin-bottom:10px; padding:13px 16px; border:1px solid var(--gold-soft); background:var(--cream); cursor:pointer; font-size:17px; font-family:'Cormorant Garamond',serif; transition:.15s;}
+  .game-opt:hover{background:var(--rose-soft);}
+  .meter{height:8px; background:var(--cream-2); margin-bottom:22px; overflow:hidden; border-radius:6px;}
+  .meter-fill{height:100%; background:linear-gradient(90deg,var(--rose),var(--gold)); width:0%; transition:width .5s;}
+  .game-result{text-align:center;}
+  .game-result .score{font-size:46px; color:var(--wine); font-family:'Playfair Display',serif;}
+  .game-result .status{font-size:22px; margin-top:6px; color:var(--rose);}
+
+  /* ---------- VOICE ---------- */
+  .rec-box{background:#fff; border:1px solid var(--gold-soft); padding:26px; text-align:center; margin-bottom:26px;}
+  .rec-btn{width:64px; height:64px; border-radius:50%; border:none; background:var(--rose); color:#fff; font-size:22px; cursor:pointer; box-shadow:0 3px 10px rgba(199,123,134,.4);}
+  .rec-btn.recording{background:#a5324a; animation:pulse 1.2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(165,50,74,.5);} 70%{box-shadow:0 0 0 16px rgba(165,50,74,0);} 100%{box-shadow:0 0 0 0 rgba(165,50,74,0);}}
+  .rec-status{font-family:'Inter',sans-serif; font-size:12px; color:#a98a90; margin-top:10px;}
+  .voice-msg{background:#fff; border:1px solid var(--gold-soft); padding:16px 18px; margin-bottom:12px; display:flex; align-items:center; gap:14px;}
+  .voice-msg .vm-meta{font-family:'Inter',sans-serif; font-size:12px; color:#a98a90; min-width:90px;}
+  .voice-msg audio{flex:1; height:34px;}
+
+  /* ---------- CHAT ---------- */
+  .chat-list{display:flex; flex-direction:column; gap:10px; margin-bottom:20px; max-height:420px; overflow-y:auto; padding-right:4px;}
+  .bubble{max-width:75%; padding:11px 15px; border-radius:14px; font-size:17px; line-height:1.4;}
+  .bubble .b-meta{font-family:'Inter',sans-serif; font-size:10px; opacity:.6; margin-bottom:3px;}
+  .bubble.mine{align-self:flex-end; background:var(--wine); color:var(--cream); border-bottom-right-radius:3px;}
+  .bubble.theirs{align-self:flex-start; background:var(--cream-2); color:var(--ink); border-bottom-left-radius:3px;}
+  .chat-input{display:flex; gap:8px;}
+  .chat-input input{flex:1; border:1px solid var(--gold-soft); padding:12px 14px; font-family:'Cormorant Garamond',serif; font-size:17px; outline:none;}
+
+  footer{text-align:center; padding:26px; font-family:'Inter',sans-serif; font-size:11px; color:#c1a4a9;}
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-thumb{background:var(--gold-soft); border-radius:6px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="top-bar">
+      <span id="whoAmI"></span>
+      <button id="logoutBtn">Chiqish</button>
+    </div>
+    <div class="eyebrow">Faqat ikkovimiz uchun</div>
+    <h1>Mashhura<span class="amp">&amp;</span>Islombek</h1>
+    <p class="tagline">Har bir so'z, har bir kun — senga.</p>
+    <div class="counter">
+      <div><div class="num" id="dayCount">—</div><div class="lbl">kun birga</div></div>
+    </div>
+    <div class="date-edit" style="margin-top:14px; font-size:12px; color:rgba(251,244,236,.55); font-family:'Inter',sans-serif;">
+      Boshlanish sanasi: <input type="date" id="startDate" style="background:transparent; border:none; border-bottom:1px solid rgba(251,244,236,.4); color:var(--cream); font-size:12px; padding:2px 4px; font-family:'Inter',sans-serif;">
+    </div>
+  </div>
+</div>
+
+<nav id="tabs">
+  <button data-tab="home" class="active">Bosh sahifa</button>
+  <button data-tab="letters">Xatlar</button>
+  <button data-tab="memories">Xotiralar</button>
+  <button data-tab="game">O'yin</button>
+  <button data-tab="surprise">Kunlik syurpriz</button>
+  <button data-tab="voice">Ovozli xabar</button>
+  <button data-tab="chat">Suhbat</button>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section class="panel active" id="home">
+    <div class="section-title"><h2>Xush kelibsan</h2></div>
+    <p class="section-sub" id="homeSub"></p>
+    <div class="envelope">
+      <div class="meta">Kirish so'zi</div>
+      <p>Bu sahifa faqat ikkimiz uchun. Bu yerda bir-birimizga yozgan xatlarimiz, unutilmas kunlarimiz, kichik bir o'yin va har kuni bitta yangi gap bor. Vaqt topib, har bo'limni ochib ko'r.</p>
+    </div>
+    <p style="text-align:center; color:#a98a90; font-style:italic;">Yuqoridagi menyudan xohlagan bo'limga o'ting →</p>
+  </section>
+
+  <!-- LETTERS -->
+  <section class="panel" id="letters">
+    <div class="section-title"><h2>Sevgi xatlari</h2></div>
+    <p class="section-sub">Aytolmagan gaplarimiz shu yerda</p>
+    <div id="lettersList"></div>
+    <div class="composer">
+      <textarea id="letterInput" placeholder="Unga bir narsa yoz..."></textarea>
+      <div class="row"><button class="btn" id="sendLetter">Xatni jo'natish</button></div>
+    </div>
+  </section>
+
+  <!-- MEMORIES -->
+  <section class="panel" id="memories">
+    <div class="section-title"><h2>Xotiralar</h2></div>
+    <p class="section-sub">Har bir yulduz — bitta unutilmas kun</p>
+    <div class="sky"><div class="thread" id="memoryList"></div></div>
+    <div class="add-memory">
+      <input type="text" id="memTitle" placeholder="Sarlavha (masalan: Birinchi uchrashuvimiz)">
+      <input type="date" id="memDate">
+      <textarea id="memDesc" placeholder="Bu kun haqida qisqacha..."></textarea>
+      <input type="file" id="memFile" accept="image/*,application/pdf,.xlsx,.xls,.csv">
+      <div class="hint">Rasm, PDF yoki jadval fayl (xlsx/xls/csv) yuklashingiz mumkin — 8MB gacha.</div>
+      <div class="row"><button class="btn" id="addMemory">Xotira qo'shish</button></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="panel" id="game">
+    <div class="section-title"><h2>Sevgi sayohati</h2></div>
+    <p class="section-sub">10 ta savol, bitta yurak</p>
+    <div class="game-box">
+      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+      <div id="gameContent">Yuklanmoqda...</div>
+    </div>
+  </section>
+
+  <!-- SURPRISE -->
+  <section class="panel" id="surprise">
+    <div class="section-title"><h2>Kunlik syurpriz</h2></div>
+    <p class="section-sub">Bugungi kun uchun bitta gap</p>
+    <div class="surprise-card"><p id="surpriseText">Tugmani bos — senga bir gap tayyorladim.</p></div>
+    <div class="surprise-actions"><button class="btn" id="newSurprise">Yangi gap</button></div>
+    <div class="surprise-left" id="surpriseLeft"></div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="panel" id="voice">
+    <div class="section-title"><h2>Ovozli xabarlar</h2></div>
+    <p class="section-sub">Ba'zi gaplar ovozda yaxshiroq eshitiladi</p>
+    <div class="rec-box">
+      <button class="rec-btn" id="recBtn">●</button>
+      <div class="rec-status" id="recStatus">Yozib olish uchun bosing (mikrofonga ruxsat so'raladi)</div>
+    </div>
+    <div id="voiceList"></div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="panel" id="chat">
+    <div class="section-title"><h2>Suhbat</h2></div>
+    <p class="section-sub">Shu yerda yozishing mumkin</p>
+    <div class="chat-list" id="chatList"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Xabar yozing...">
+      <button class="btn" id="sendChat">Jo'natish</button>
+    </div>
+  </section>
+</main>
+
+<footer>yaratildi ♡ — sevgi bilan</footer>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* ---------- AUTH GUARD ---------- */
+const TOKEN = localStorage.getItem('mh_token');
+const ME = localStorage.getItem('mh_username');
+const MY_NAME = localStorage.getItem('mh_displayName');
+if (!TOKEN) {
+  window.location.href = '/login.html';
+}
+const OTHER_NAME = ME === 'islombek' ? 'Mashhura' : 'Islombek';
+$('#whoAmI').textContent = `Xush kelibsiz, ${MY_NAME}`;
+$('#homeSub').textContent = `Bu — sen uchun, ${OTHER_NAME}.`;
+
+$('#logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem('mh_token');
+  localStorage.removeItem('mh_username');
+  localStorage.removeItem('mh_displayName');
+  window.location.href = '/login.html';
+});
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${TOKEN}`,
+      ...(options.headers || {})
+    }
+  });
+  if (res.status === 401) {
+    localStorage.removeItem('mh_token');
+    window.location.href = '/login.html';
+    return null;
+  }
+  return res.json();
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function fmtDate(d){ return new Date(d).toLocaleDateString('uz-UZ', {day:'numeric', month:'long', year:'numeric'}); }
+function fmtTime(d){ return new Date(d).toLocaleTimeString('uz-UZ', {hour:'2-digit', minute:'2-digit'}); }
+
+/* ---------- TABS ---------- */
+$$('#tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    $$('#tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    $$('.panel').forEach(p=>p.classList.remove('active'));
+    $('#'+btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'letters') markLettersRead();
+  });
+});
+
+/* ---------- START DATE / COUNTER (ikkalasiga umumiy) ---------- */
+const startDateInput = $('#startDate');
+async function loadStartDate(){
+  let val = null;
+  try{
+    const r = await api('/api/settings/startDate');
+    if (r && r.value) val = r.value;
+  }catch(e){}
+  if(!val) val = new Date().toISOString().slice(0,10);
+  startDateInput.value = val;
+  updateCounter(val);
+}
+function updateCounter(dateStr){
+  const start = new Date(dateStr);
+  const now = new Date();
+  const diff = Math.max(0, Math.floor((now - start) / (1000*60*60*24)));
+  $('#dayCount').textContent = diff;
+}
+startDateInput.addEventListener('change', async ()=>{
+  updateCounter(startDateInput.value);
+  await api('/api/settings/startDate', { method:'POST', body: JSON.stringify({ value: startDateInput.value }) });
+});
+loadStartDate();
+
+/* ---------- LETTERS (Telegram-style) ---------- */
+async function renderLetters(){
+  const list = await api('/api/letters');
+  const el = $('#lettersList');
+  if(!list || !list.length){ el.innerHTML = '<div class="empty">Hali xat yo\'q. Birinchisini pastda yoz.</div>'; return; }
+  el.innerHTML = list.map(l=>{
+    const fromMe = l.sender === ME;
+    const fromName = l.sender === 'islombek' ? 'Islombek' : 'Mashhura';
+    const toName = l.receiver === 'islombek' ? 'Islombek' : 'Mashhura';
+    const badge = l.is_read
+      ? '<span class="read-badge read">O\'qildi</span>'
+      : '<span class="read-badge unread">O\'qilmadi</span>';
+    return `
+    <div class="envelope ${fromMe ? 'from-me' : 'from-them'}">
+      <div class="route">${fromName} <span class="arrow">→</span> ${toName}</div>
+      <div class="meta">${fmtDate(l.created_at)} · ${fmtTime(l.created_at)} ${badge}</div>
+      <p>${escapeHtml(l.text)}</p>
+    </div>`;
+  }).join('');
+}
+async function markLettersRead(){
+  const list = await api('/api/letters');
+  if (!list) return;
+  const unread = list.filter(l => l.receiver === ME && !l.is_read);
+  for (const l of unread) {
+    await api(`/api/letters/${l.id}/read`, { method: 'POST' });
+  }
+  if (unread.length) renderLetters();
+}
+$('#sendLetter').addEventListener('click', async ()=>{
+  const text = $('#letterInput').value.trim();
+  if(!text) return;
+  await api('/api/letters', { method:'POST', body: JSON.stringify({ text }) });
+  $('#letterInput').value = '';
+  renderLetters();
+});
+renderLetters();
+
+/* ---------- MEMORIES ---------- */
+function fileToBase64(file){
+  return new Promise((resolve, reject)=>{
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+async function renderMemories(){
+  const list = await api('/api/memories');
+  const el = $('#memoryList');
+  if(!list || !list.length){ el.innerHTML = '<div class="empty" style="color:rgba(251,244,236,.6)">Hali xotira qo\'shilmagan.</div>'; return; }
+  el.innerHTML = list.map(m=>{
+    let fileHtml = '';
+    if (m.file_name) {
+      const isImg = (m.file_type || '').startsWith('image/');
+      fileHtml = isImg
+        ? `<div class="m-file"><img src="/api/memories/${m.id}/file" alt="${escapeHtml(m.title)}"></div>`
+        : `<div class="m-file"><a href="/api/memories/${m.id}/file" target="_blank">📎 ${escapeHtml(m.file_name)}</a></div>`;
+    }
+    return `
+    <div class="memory">
+      <div class="m-date">${m.memory_date ? fmtDate(m.memory_date) : ''}</div>
+      <div class="m-title">${escapeHtml(m.title)}</div>
+      ${m.description ? `<div class="m-desc">${escapeHtml(m.description)}</div>` : ''}
+      ${fileHtml}
+    </div>`;
+  }).join('');
+}
+$('#addMemory').addEventListener('click', async ()=>{
+  const title = $('#memTitle').value.trim();
+  const date = $('#memDate').value || null;
+  const description = $('#memDesc').value.trim();
+  const fileInput = $('#memFile');
+  if(!title) return;
+
+  let file = null;
+  if (fileInput.files[0]) {
+    const f = fileInput.files[0];
+    if (f.size > 8 * 1024 * 1024) { alert('Fayl 8MB dan katta bo\'lmasin'); return; }
+    const dataBase64 = await fileToBase64(f);
+    file = { name: f.name, type: f.type, dataBase64 };
+  }
+
+  await api('/api/memories', { method:'POST', body: JSON.stringify({ title, description, date, file }) });
+  $('#memTitle').value=''; $('#memDesc').value=''; $('#memDate').value=''; fileInput.value='';
+  renderMemories();
+});
+renderMemories();
+
+/* ---------- GAME ---------- */
+let gQuestions = [];
+let gIndex = 0;
+let gAnswers = [];
+async function loadGame(){
+  gQuestions = await api('/api/game/questions') || [];
+  gIndex = 0; gAnswers = [];
+  renderGame();
+}
+function renderGame(){
+  const content = $('#gameContent');
+  $('#meterFill').style.width = (gIndex/gQuestions.length*100)+'%';
+  if(gIndex >= gQuestions.length){
+    submitGame();
+    return;
+  }
+  const q = gQuestions[gIndex];
+  content.innerHTML = `
+    <div class="game-q">${gIndex+1}. ${escapeHtml(q.q)}</div>
+    ${q.opts.map((o,i)=>`<button class="game-opt" data-i="${i}">${escapeHtml(o)}</button>`).join('')}
+  `;
+  $$('.game-opt', content).forEach(b=>{
+    b.addEventListener('click', ()=>{
+      gAnswers.push({ qIndex: gIndex, optIndex: parseInt(b.dataset.i) });
+      gIndex++;
+      renderGame();
+    });
+  });
+}
+async function submitGame(){
+  const content = $('#gameContent');
+  content.innerHTML = '<div class="empty">Hisoblanmoqda...</div>';
+  const result = await api('/api/game/submit', { method:'POST', body: JSON.stringify({ answers: gAnswers }) });
+  $('#meterFill').style.width = '100%';
+  content.innerHTML = `
+    <div class="game-result">
+      <div class="score">${result.percent}%</div>
+      <div class="status">${escapeHtml(result.status)}</div>
+      <div style="margin-top:18px;"><button class="btn ghost" id="replay">Yana o'ynash</button></div>
+    </div>`;
+  $('#replay').addEventListener('click', ()=>{ gIndex=0; gAnswers=[]; renderGame(); });
+}
+loadGame();
+
+/* ---------- SURPRISE ---------- */
+$('#newSurprise').addEventListener('click', async ()=>{
+  const r = await api('/api/surprises/next');
+  if (!r) return;
+  $('#surpriseText').textContent = r.text;
+  $('#surpriseLeft').textContent = `Yana ${r.remaining} ta yangi gap qoldi (keyin qaytadan aylanadi)`;
+});
+
+/* ---------- VOICE ---------- */
+let mediaRecorder, chunks = [], recording = false;
+const recBtn = $('#recBtn'), recStatus = $('#recStatus');
+recBtn.addEventListener('click', async ()=>{
+  if(!recording){
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      chunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e=>chunks.push(e.data);
+      mediaRecorder.onstop = async ()=>{
+        const blob = new Blob(chunks, {type:'audio/webm'});
+        const reader = new FileReader();
+        reader.onloadend = async ()=>{
+          await api('/api/voice', { method:'POST', body: JSON.stringify({ dataBase64: reader.result }) });
+          renderVoice();
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      mediaRecorder.start();
+      recording = true;
+      recBtn.classList.add('recording');
+      recStatus.textContent = 'Yozilmoqda... to\'xtatish uchun bosing';
+    }catch(e){
+      recStatus.textContent = 'Mikrofonga ruxsat berilmadi.';
+    }
+  } else {
+    mediaRecorder.stop();
+    recording = false;
+    recBtn.classList.remove('recording');
+    recStatus.textContent = 'Saqlanmoqda...';
+  }
+});
+async function renderVoice(){
+  const list = await api('/api/voice');
+  const el = $('#voiceList');
+  if(!list || !list.length){ el.innerHTML = '<div class="empty">Hali ovozli xabar yo\'q.</div>'; recStatus.textContent = 'Yozib olish uchun bosing (mikrofonga ruxsat so\'raladi)'; return; }
+  el.innerHTML = list.map(v=>{
+    const name = v.sender === 'islombek' ? 'Islombek' : 'Mashhura';
+    return `
+    <div class="voice-msg">
+      <div class="vm-meta">${name}<br>${fmtDate(v.created_at)}</div>
+      <audio controls src="/api/voice/${v.id}/file"></audio>
+    </div>`;
+  }).join('');
+  recStatus.textContent = 'Yozib olish uchun bosing (mikrofonga ruxsat so\'raladi)';
+}
+renderVoice();
+
+/* ---------- CHAT ---------- */
+async function renderChat(){
+  const list = await api('/api/chat');
+  const el = $('#chatList');
+  if(!list || !list.length){ el.innerHTML = '<div class="empty">Hali xabar yo\'q. Birinchi bo\'lib yoz.</div>'; return; }
+  el.innerHTML = list.map(m=>{
+    const name = m.sender === 'islombek' ? 'Islombek' : 'Mashhura';
+    return `
+    <div class="bubble ${m.sender===ME?'mine':'theirs'}">
+      <div class="b-meta">${name} · ${fmtTime(m.created_at)}</div>
+      ${escapeHtml(m.text)}
+    </div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+$('#sendChat').addEventListener('click', sendChatMsg);
+$('#chatInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendChatMsg(); });
+async function sendChatMsg(){
+  const input = $('#chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  await api('/api/chat', { method:'POST', body: JSON.stringify({ text }) });
+  input.value = '';
+  renderChat();
+}
+renderChat();
+setInterval(()=>{ if($('#chat').classList.contains('active')) renderChat(); }, 6000);
+setInterval(()=>{ if($('#letters').classList.contains('active')) renderLetters(); }, 8000);
+</script>
+</body>
+</html>
